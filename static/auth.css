@@ -1,0 +1,135 @@
+/* =========================================================
+   STUDYSYNC — AUTH PAGES (login / register / reset password)
+   Reuses tokens + .btn / .text-input from style.css.
+========================================================= */
+
+.auth-shell {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background:
+    radial-gradient(circle at 15% 0%, rgba(124,111,240,0.14), transparent 45%),
+    radial-gradient(circle at 85% 20%, rgba(78,205,196,0.10), transparent 40%),
+    var(--bg);
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+  background: var(--surface-solid);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  padding: 36px 34px 30px;
+}
+
+.auth-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 26px;
+}
+
+.auth-brand .brand-mark {
+  width: 40px; height: 40px;
+  border-radius: 12px;
+  background: var(--gradient);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: #0A0C13;
+  font-size: 19px;
+  box-shadow: var(--shadow-glow);
+  flex-shrink: 0;
+}
+
+.auth-brand-text { display: flex; flex-direction: column; line-height: 1.25; }
+.auth-brand-text .brand-name { font-family: var(--font-display); font-weight: 700; font-size: 18px; color: var(--text); }
+.auth-brand-text .brand-tagline { font-size: 12px; color: var(--text-dim); }
+
+.auth-title { font-family: var(--font-display); font-size: 21px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+.auth-subtitle { font-size: 13px; color: var(--text-muted); margin-bottom: 22px; }
+
+.auth-role-toggle {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 4px;
+}
+.auth-role-btn {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 9px 10px;
+  border-radius: 8px;
+  transition: all 0.15s ease;
+}
+.auth-role-btn.active {
+  background: var(--gradient-soft);
+  color: var(--text);
+  box-shadow: inset 0 0 0 1px rgba(124,111,240,0.25);
+}
+
+.auth-field { margin-bottom: 14px; }
+
+.auth-row-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12.5px;
+  color: var(--text-muted);
+  margin: -2px 0 18px;
+}
+.auth-row-between label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+.auth-row-between a { color: var(--accent-2); text-decoration: none; }
+.auth-row-between a:hover { text-decoration: underline; }
+
+.auth-divider {
+  display: flex; align-items: center; gap: 10px;
+  color: var(--text-dim); font-size: 12px;
+  margin: 20px 0;
+}
+.auth-divider::before, .auth-divider::after {
+  content: ""; flex: 1; height: 1px; background: var(--border);
+}
+
+.btn-google {
+  width: 100%;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  background: var(--surface); border: 1px solid var(--border-strong); color: var(--text);
+  border-radius: var(--radius-sm); padding: 10px 16px; font-size: 13.5px; font-weight: 600;
+  transition: border-color 0.2s ease, opacity 0.2s ease;
+}
+.btn-google:hover { border-color: var(--accent-1); }
+.btn-google:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn-google svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+.auth-footer {
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 22px;
+}
+.auth-footer a { color: var(--accent-2); font-weight: 600; text-decoration: none; }
+.auth-footer a:hover { text-decoration: underline; }
+
+.auth-error, .auth-success {
+  font-size: 13px;
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  margin-bottom: 16px;
+  display: none;
+}
+.auth-error { background: rgba(240,97,111,0.12); color: var(--danger); border: 1px solid rgba(240,97,111,0.28); }
+.auth-success { background: rgba(88,214,161,0.12); color: var(--success); border: 1px solid rgba(88,214,161,0.28); }
+.auth-error.show, .auth-success.show { display: block; }
+
+.auth-hint { font-size: 11.5px; color: var(--text-dim); margin: -8px 0 14px; }

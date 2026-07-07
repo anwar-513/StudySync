@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign Up — StudySync</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='auth.css') }}">
+</head>
+<body>
+<div id="toast-container" class="toast-container"></div>
+
+<div class="auth-shell">
+  <div class="auth-card">
+    <div class="auth-brand">
+      <div class="brand-mark">S</div>
+      <div class="auth-brand-text">
+        <span class="brand-name">StudySync</span>
+        <span class="brand-tagline">auto-managed academics</span>
+      </div>
+    </div>
+
+    <h1 class="auth-title">Create your account</h1>
+    <p class="auth-subtitle">Track classes, deadlines, and grades in one place.</p>
+
+    <div id="auth-error" class="auth-error"></div>
+
+    <div class="auth-role-toggle">
+      <button type="button" class="auth-role-btn active" data-role="student" id="role-student-btn">I'm a Student</button>
+      <button type="button" class="auth-role-btn" data-role="parent" id="role-parent-btn">I'm a Parent</button>
+    </div>
+    <p class="auth-hint" id="role-hint">Parent accounts are read-only — you'll link to your student's account with an invite code after signing up.</p>
+
+    <form id="register-form">
+      <input type="hidden" id="register-role" value="student">
+      <div class="auth-field">
+        <label class="field-label">Full name</label>
+        <input class="text-input" type="text" id="register-name" autocomplete="name" required>
+      </div>
+      <div class="auth-field">
+        <label class="field-label">Email</label>
+        <input class="text-input" type="email" id="register-email" autocomplete="email" required>
+      </div>
+      <div class="auth-field">
+        <label class="field-label">Password</label>
+        <input class="text-input" type="password" id="register-password" autocomplete="new-password" required>
+        <p class="auth-hint" style="margin-top:-8px;">At least 8 characters, with letters and numbers.</p>
+      </div>
+
+      <button type="submit" class="btn btn-primary full-width" id="register-submit">Create Account</button>
+    </form>
+
+    <div class="auth-divider">or</div>
+
+    <button type="button" class="btn-google" id="google-register-btn" {% if not google_configured %}disabled title="Google sign-in is not configured yet"{% endif %}>
+      <svg viewBox="0 0 24 24"><path fill="#EA4335" d="M12 10.2v3.9h5.5c-.24 1.3-1.6 3.8-5.5 3.8-3.3 0-6-2.7-6-6s2.7-6 6-6c1.9 0 3.2.8 3.9 1.5l2.7-2.6C16.9 3.3 14.7 2.3 12 2.3 6.9 2.3 2.7 6.5 2.7 11.6s4.2 9.3 9.3 9.3c5.4 0 9-3.8 9-9.1 0-.6-.1-1.1-.2-1.6H12Z"/></svg>
+      Continue with Google
+    </button>
+
+    <p class="auth-footer">Already have an account? <a href="{{ url_for('login_page') }}">Log in</a></p>
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='auth.js') }}"></script>
+</body>
+</html>

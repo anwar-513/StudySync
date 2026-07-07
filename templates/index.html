@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudySync — The timetable that manages your academic life automatically.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='auth.css') }}">
+</head>
+<body>
+
+<!-- =========================================================
+     TOAST CONTAINER (global notifications)
+========================================================= -->
+<div id="toast-container" class="toast-container"></div>
+
+<!-- =========================================================
+     APP SHELL
+========================================================= -->
+<div class="app-shell">
+
+  <!-- ===================== SIDEBAR ===================== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-mark">S</div>
+      <div class="brand-text">
+        <span class="brand-name">StudySync</span>
+        <span class="brand-tagline">auto-managed academics</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <button class="nav-item active" data-section="dashboard">
+        <svg viewBox="0 0 24 24" class="nav-icon"><path d="M4 13h6V4H4v9Zm0 7h6v-5H4v5Zm10 0h6V11h-6v9Zm0-16v5h6V4h-6Z"/></svg>
+        <span>Dashboard</span>
+      </button>
+      <button class="nav-item" data-section="timetable">
+        <svg viewBox="0 0 24 24" class="nav-icon"><path d="M7 2v2M17 2v2M3.5 8h17M4 5h16a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+        <span>Timetable</span>
+      </button>
+      <button class="nav-item" data-section="assignments">
+        <svg viewBox="0 0 24 24" class="nav-icon"><path d="M8 3h8v3H8V3Zm-3 3h14v15H5V6Zm3 5h8M8 14h8M8 17h5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+        <span>Assignments</span>
+      </button>
+      <button class="nav-item" data-section="planner">
+        <svg viewBox="0 0 24 24" class="nav-icon"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+        <span>Planner</span>
+      </button>
+      <button class="nav-item" data-section="analytics">
+        <svg viewBox="0 0 24 24" class="nav-icon"><path d="M4 20V10M11 20V4M18 20v-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span>Analytics</span>
+      </button>
+      <button class="nav-item" data-section="goals">
+        <svg viewBox="0 0 24 24" class="nav-icon"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg>
+        <span>Goals</span>
+      </button>
+      <button class="nav-item" data-section="grades">
+        <svg viewBox="0 0 24 24" class="nav-icon"><path d="M6 3h9l5 5v13H6V3Z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 12h6M9 16h6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        <span>Grades</span>
+      </button>
+      <button class="nav-item" data-section="community">
+        <svg viewBox="0 0 24 24" class="nav-icon"><circle cx="8" cy="9" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="17" cy="10" r="2.4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 20c0-3 2.5-5 5-5s5 2 5 5M14 20c.2-2.4 1.7-4 4.5-4s4 1.5 4.3 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <span>Community</span>
+      </button>
+      <button class="nav-item" data-section="settings">
+        <svg viewBox="0 0 24 24" class="nav-icon"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.5-2-3.4-2.3.9a7 7 0 0 0-2.1-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2.1 1.2l-2.3-.9-2 3.4 2 1.5A7 7 0 0 0 5 12a7 7 0 0 0 .1 1.2l-2 1.5 2 3.4 2.3-.9a7 7 0 0 0 2.1 1.2L10 21h4l.5-2.6a7 7 0 0 0 2.1-1.2l2.3.9 2-3.4-2-1.5c.06-.4.1-.8.1-1.2Z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+        <span>Settings</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="footer-btn" id="google-sync-btn">
+        <svg viewBox="0 0 24 24" class="nav-icon"><path d="M12 2a10 10 0 1 0 10 10h-9.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+        <span>Google Sync</span>
+      </button>
+      <label class="dark-toggle">
+        <span>Dark Mode</span>
+        <input type="checkbox" id="dark-mode-toggle" checked>
+        <span class="toggle-track"><span class="toggle-thumb"></span></span>
+      </label>
+    </div>
+  </aside>
+
+  <!-- ===================== MAIN ===================== -->
+  <div class="main-area">
+
+    <!-- ===================== HEADER ===================== -->
+    <header class="topbar">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar">
+        <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+
+      <div class="greeting-block">
+        <h1 id="greeting-text">Good day</h1>
+        <p id="greeting-sub">Loading your day…</p>
+      </div>
+
+      <div class="topbar-search">
+        <svg viewBox="0 0 24 24" class="search-icon"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <input type="text" id="global-search" placeholder="Search subjects, tasks, notes, classes…" autocomplete="off">
+        <div class="search-results" id="search-results"></div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="datetime-chip">
+          <span id="header-date">—</span>
+          <span id="header-time">—</span>
+        </div>
+        <button class="icon-btn" id="notif-bell">
+          <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9Z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M13.7 21a2 2 0 0 1-3.4 0" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+          <span class="notif-dot" id="notif-dot" hidden></span>
+        </button>
+        <div class="notif-panel" id="notif-panel"></div>
+        <div class="profile-menu">
+          <div class="avatar" id="avatar-initial">S</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===================== PARENT VIEWING BANNER ===================== -->
+    <div class="parent-banner" id="parent-banner" hidden>
+      <div class="parent-banner-text">
+        <svg viewBox="0 0 24 24" class="nav-icon"><path d="M12 2 2 7l10 5 10-5-10-5Z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M6 10v6c0 1.5 2.7 3 6 3s6-1.5 6-3v-6" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+        <span>Viewing as parent — read-only<strong id="parent-banner-student"></strong></span>
+      </div>
+      <div class="parent-banner-right">
+        <select id="parent-student-switcher" class="select-input"></select>
+      </div>
+    </div>
+
+    <!-- ===================== CONTENT SECTIONS ===================== -->
+    <main class="content">
+
+      <!-- ================= DASHBOARD ================= -->
+      <section class="page active" id="page-dashboard">
+        <div class="section-head">
+          <h2>Dashboard</h2>
+          <p class="section-sub" id="motivational-message">Setting up your dashboard…</p>
+        </div>
+
+        <div class="grid grid-4 quick-stats" id="quick-stats"></div>
+
+        <div class="grid grid-2">
+          <div class="card">
+            <div class="card-head">
+              <h3>Today's Classes</h3>
+              <span class="chip" id="next-class-chip">—</span>
+            </div>
+            <div id="dash-classes" class="list-stack"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3>Today's Tasks</h3>
+              <span class="chip" id="next-task-chip">—</span>
+            </div>
+            <div id="dash-tasks" class="list-stack"></div>
+          </div>
+        </div>
+
+        <div class="grid grid-2">
+          <div class="card">
+            <div class="card-head"><h3>Upcoming Quizzes &amp; Exams</h3></div>
+            <div id="dash-quizzes" class="list-stack"></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>Attendance Warnings</h3></div>
+            <div id="dash-attendance-warnings" class="list-stack"></div>
+          </div>
+        </div>
+
+        <div class="card" id="quick-actions-card" data-write>
+          <div class="card-head">
+            <h3>Quick Actions</h3>
+          </div>
+          <div class="quick-actions">
+            <button class="btn btn-ghost" data-quick="add-task">+ Add Task</button>
+            <button class="btn btn-ghost" data-quick="add-class">+ Add Class</button>
+            <button class="btn btn-ghost" data-quick="daily-plan">✨ Generate Study Plan</button>
+            <button class="btn btn-ghost" data-quick="tomorrow-preview">🌙 Tomorrow Preview</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TIMETABLE ================= -->
+      <section class="page" id="page-timetable">
+        <div class="section-head">
+          <h2>Smart Weekly Timetable</h2>
+          <div class="section-actions">
+            <div class="view-switch" id="timetable-view-switch">
+              <button class="view-btn active" data-view="week">Week</button>
+              <button class="view-btn" data-view="day">Day</button>
+            </div>
+            <button class="btn btn-primary" id="open-add-class" data-write>+ Add Entry</button>
+          </div>
+        </div>
+
+        <div class="card offday-card" data-write>
+          <h3>Off Days</h3>
+          <p class="muted">Mark days off to automatically silence alarms, reminders, and study suggestions.</p>
+          <div class="offday-pills" id="offday-pills"></div>
+        </div>
+
+        <div class="card timetable-card">
+          <div id="timetable-grid" class="timetable-grid"></div>
+        </div>
+      </section>
+
+      <!-- ================= ASSIGNMENTS ================= -->
+      <section class="page" id="page-assignments">
+        <div class="section-head">
+          <h2>Assignments &amp; Exams</h2>
+          <div class="section-actions">
+            <select id="task-filter" class="select-input">
+              <option value="all">All</option>
+              <option value="Assignment">Assignments</option>
+              <option value="Quiz">Quizzes</option>
+              <option value="Exam">Exams</option>
+              <option value="Lab">Labs</option>
+              <option value="Presentation">Presentations</option>
+            </select>
+            <button class="btn btn-primary" id="open-add-task" data-write>+ New Task</button>
+          </div>
+        </div>
+        <div class="card">
+          <div id="tasks-list" class="task-list"></div>
+        </div>
+      </section>
+
+      <!-- ================= PLANNER ================= -->
+      <section class="page" id="page-planner">
+        <div class="section-head">
+          <h2>AI Study Planner</h2>
+          <p class="section-sub">Gemini looks at your assignments, timetable, and free time to build a realistic plan.</p>
+        </div>
+
+        <div class="grid grid-2">
+          <div class="card">
+            <div class="card-head"><h3>Today's Plan</h3></div>
+            <button class="btn btn-primary full-width" id="gen-daily-plan">✨ Generate Today's Plan</button>
+            <div id="daily-plan-output" class="plan-output"></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>Weekly Plan</h3></div>
+            <button class="btn btn-primary full-width" id="gen-weekly-plan">✨ Generate Weekly Plan</button>
+            <div id="weekly-plan-output" class="plan-output"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3>Tomorrow Preview</h3></div>
+          <button class="btn btn-ghost" id="gen-tomorrow-preview">🌙 Preview Tomorrow</button>
+          <p id="tomorrow-preview-text" class="muted" style="margin-top:12px;"></p>
+        </div>
+      </section>
+
+      <!-- ================= ANALYTICS ================= -->
+      <section class="page" id="page-analytics">
+        <div class="section-head">
+          <h2>Analytics</h2>
+        </div>
+
+        <div class="grid grid-4 quick-stats" id="analytics-stats"></div>
+
+        <div class="grid grid-2">
+          <div class="card">
+            <div class="card-head"><h3>Study Hours — Last 14 Days</h3></div>
+            <svg id="chart-study" class="chart-svg" viewBox="0 0 500 220"></svg>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>Attendance by Subject</h3></div>
+            <svg id="chart-attendance" class="chart-svg" viewBox="0 0 500 220"></svg>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3>Task Completion</h3></div>
+          <svg id="chart-tasks" class="chart-svg chart-svg-small" viewBox="0 0 500 60"></svg>
+        </div>
+      </section>
+
+      <!-- ================= GOALS ================= -->
+      <section class="page" id="page-goals">
+        <div class="section-head">
+          <h2>Goals</h2>
+          <div class="section-actions">
+            <button class="btn btn-primary" id="open-add-goal" data-write>+ New Goal</button>
+          </div>
+        </div>
+        <div class="grid grid-2" id="goals-list"></div>
+      </section>
+
+      <!-- ================= GRADES / GPA ================= -->
+      <section class="page" id="page-grades">
+        <div class="section-head">
+          <h2>Grades &amp; GPA</h2>
+          <p class="section-sub">Track marks per subject and see what you need on what's left to hit your target.</p>
+        </div>
+
+        <div class="grid grid-4 quick-stats" id="gpa-stats"></div>
+
+        <div class="card">
+          <div class="card-head"><h3>Subjects</h3></div>
+          <div id="gpa-subjects-list" class="list-stack"></div>
+        </div>
+
+        <div class="grid grid-2">
+          <div class="card" data-write>
+            <div class="card-head">
+              <h3>Log a Grade</h3>
+            </div>
+            <label class="field-label">Subject</label>
+            <select id="grade-subject" class="select-input full-width"></select>
+            <label class="field-label">Assessment name</label>
+            <input type="text" id="grade-title" class="text-input" placeholder="e.g. Midterm">
+            <div class="field-row">
+              <div>
+                <label class="field-label">Marks obtained</label>
+                <input type="number" step="0.5" id="grade-obtained" class="text-input">
+              </div>
+              <div>
+                <label class="field-label">Marks total</label>
+                <input type="number" step="0.5" id="grade-total" class="text-input">
+              </div>
+            </div>
+            <label class="field-label">Weight (relative to other assessments)</label>
+            <input type="number" step="0.1" id="grade-weight" class="text-input" value="1">
+            <button class="btn btn-primary full-width" id="save-grade-btn" style="margin-top:14px;">Save Grade</button>
+          </div>
+
+          <div class="card" data-write>
+            <div class="card-head"><h3>Required-Marks Calculator</h3></div>
+            <p class="muted">Find the average you need on what's left to hit your target grade.</p>
+            <label class="field-label">Subject</label>
+            <select id="calc-subject" class="select-input full-width"></select>
+            <label class="field-label">Target grade (%)</label>
+            <input type="number" id="calc-target" class="text-input" value="90">
+            <label class="field-label">Remaining weight</label>
+            <input type="number" step="0.1" id="calc-remaining-weight" class="text-input" value="1">
+            <button class="btn btn-ghost full-width" id="run-gpa-calc" style="margin-top:14px;">Calculate</button>
+            <div id="gpa-calc-output" class="muted" style="margin-top:14px;"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3>Grade History</h3></div>
+          <div id="grades-history-list" class="list-stack"></div>
+        </div>
+      </section>
+
+      <!-- ================= COMMUNITY / LEADERBOARD ================= -->
+      <section class="page" id="page-community">
+        <div class="section-head">
+          <h2>Community</h2>
+          <p class="section-sub">Opt in to compare study streaks and hours with other opted-in students. Off by default — nobody sees your data unless you join.</p>
+        </div>
+
+        <div class="card" id="community-optin-card">
+          <div class="card-head"><h3>Leaderboard participation</h3></div>
+          <label class="dark-toggle" style="justify-content:flex-start; gap:14px;">
+            <span id="community-optin-label">You are not on the leaderboard</span>
+            <input type="checkbox" id="community-optin-toggle">
+            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          </label>
+          <div id="community-display-name-block" style="display:none; margin-top:12px;">
+            <label class="field-label">Display name shown to others</label>
+            <input type="text" id="community-display-name" class="text-input" placeholder="e.g. your first name">
+            <button class="btn btn-primary" id="community-save-name" style="margin-top:8px;">Save</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>Leaderboard</h3>
+            <select id="leaderboard-metric" class="select-input">
+              <option value="weekly_minutes">This week's study minutes</option>
+              <option value="study_streak_days">Study streak</option>
+              <option value="tasks_completed">Tasks completed</option>
+            </select>
+          </div>
+          <div id="leaderboard-list" class="list-stack"></div>
+        </div>
+      </section>
+
+      <!-- ================= SETTINGS ================= -->
+      <section class="page" id="page-settings">
+        <div class="section-head">
+          <h2>Settings</h2>
+        </div>
+
+        <div class="grid grid-2">
+          <div class="card" data-write>
+            <div class="card-head"><h3>Profile</h3></div>
+            <label class="field-label">Name</label>
+            <input type="text" id="settings-name" class="text-input">
+            <button class="btn btn-primary" id="save-profile" style="margin-top:14px;">Save Profile</button>
+          </div>
+
+          <div class="card" data-write>
+            <div class="card-head"><h3>Alarm Offsets</h3></div>
+            <label class="field-label">Wake-up offset before first class (minutes)</label>
+            <input type="number" id="settings-wakeup" class="text-input">
+            <label class="field-label">Leave-home offset before class (minutes)</label>
+            <input type="number" id="settings-leave" class="text-input">
+            <button class="btn btn-primary" id="save-alarms" style="margin-top:14px;">Save Alarm Settings</button>
+          </div>
+        </div>
+
+        <div class="grid grid-2">
+          <div class="card" id="account-card">
+            <div class="card-head"><h3>Account</h3></div>
+            <p class="list-row-meta" id="account-role-line" style="text-align:left; margin-bottom:14px;"></p>
+
+            <!-- Student: invite code to share with a parent -->
+            <div id="invite-code-block" style="display:none;">
+              <label class="field-label">Your parent invite code</label>
+              <div style="display:flex; gap:10px; align-items:center;">
+                <input type="text" id="invite-code-value" class="text-input" readonly style="margin-bottom:0; font-family:var(--font-display); letter-spacing:2px;">
+                <button class="btn btn-ghost" id="regenerate-invite-code">Regenerate</button>
+              </div>
+              <p class="auth-hint" style="margin-top:8px;">Share this code with a parent so they can view (read-only) your dashboard.</p>
+            </div>
+
+            <!-- Parent: link to a student -->
+            <div id="parent-link-block" style="display:none;">
+              <label class="field-label">Link to a student</label>
+              <div style="display:flex; gap:10px; align-items:center;">
+                <input type="text" id="parent-invite-input" class="text-input" placeholder="Enter student's invite code" style="margin-bottom:0;">
+                <button class="btn btn-primary" id="parent-link-btn">Link</button>
+              </div>
+              <div id="linked-students-list" class="list-stack" style="margin-top:14px;"></div>
+            </div>
+
+            <button class="btn btn-danger full-width" id="logout-btn" style="margin-top:18px;">Log Out</button>
+          </div>
+        </div>
+
+        <div class="grid grid-2">
+          <div class="card" data-write>
+            <div class="card-head"><h3>Goals</h3></div>
+            <label class="field-label">Daily study goal (hours)</label>
+            <input type="number" step="0.5" id="settings-daily-goal" class="text-input">
+            <label class="field-label">Weekly study goal (hours)</label>
+            <input type="number" step="0.5" id="settings-weekly-goal" class="text-input">
+            <label class="field-label">Attendance goal (%)</label>
+            <input type="number" id="settings-attendance-goal" class="text-input">
+            <button class="btn btn-primary" id="save-goals" style="margin-top:14px;">Save Goals</button>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><h3>Subjects</h3></div>
+            <div id="subjects-list" class="list-stack"></div>
+            <button class="btn btn-ghost full-width" id="open-add-subject" data-write style="margin-top:12px;">+ Add Subject</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- =========================================================
+     MODALS
+========================================================= -->
+<div class="modal-overlay" id="modal-overlay">
+
+  <!-- Add/Edit Task Modal -->
+  <div class="modal" id="modal-task">
+    <h3 class="modal-title">New Task</h3>
+    <input type="hidden" id="task-id">
+    <label class="field-label">Title</label>
+    <input type="text" id="task-title" class="text-input" placeholder="e.g. Physics Problem Set 3">
+    <div class="field-row">
+      <div>
+        <label class="field-label">Subject</label>
+        <input type="text" id="task-subject" class="text-input" placeholder="Physics">
+      </div>
+      <div>
+        <label class="field-label">Type</label>
+        <select id="task-type" class="select-input full-width">
+          <option>Assignment</option><option>Quiz</option><option>Exam</option><option>Lab</option><option>Presentation</option>
+        </select>
+      </div>
+    </div>
+    <div class="field-row">
+      <div>
+        <label class="field-label">Due Date</label>
+        <input type="date" id="task-due-date" class="text-input">
+      </div>
+      <div>
+        <label class="field-label">Due Time</label>
+        <input type="time" id="task-due-time" class="text-input">
+      </div>
+    </div>
+    <div class="field-row">
+      <div>
+        <label class="field-label">Priority</label>
+        <select id="task-priority" class="select-input full-width">
+          <option>Low</option><option selected>Medium</option><option>High</option><option>Urgent</option>
+        </select>
+      </div>
+      <div>
+        <label class="field-label">Estimated Hours</label>
+        <input type="number" step="0.5" id="task-hours" class="text-input" value="1">
+      </div>
+    </div>
+    <label class="field-label">Notes</label>
+    <textarea id="task-notes" class="text-input" rows="2"></textarea>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" data-close-modal>Cancel</button>
+      <button class="btn btn-primary" id="save-task-btn">Save Task</button>
+    </div>
+  </div>
+
+  <!-- Add/Edit Timetable Entry Modal -->
+  <div class="modal" id="modal-class">
+    <h3 class="modal-title">New Timetable Entry</h3>
+    <input type="hidden" id="class-id">
+    <label class="field-label">Title</label>
+    <input type="text" id="class-title" class="text-input" placeholder="e.g. Calculus II">
+    <div class="field-row">
+      <div>
+        <label class="field-label">Type</label>
+        <select id="class-type" class="select-input full-width">
+          <option>Class</option><option>Study Session</option><option>Break</option><option>Event</option>
+        </select>
+      </div>
+      <div>
+        <label class="field-label">Day</label>
+        <select id="class-day" class="select-input full-width">
+          <option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option>
+        </select>
+      </div>
+    </div>
+    <div class="field-row">
+      <div>
+        <label class="field-label">Start Time</label>
+        <input type="time" id="class-start" class="text-input">
+      </div>
+      <div>
+        <label class="field-label">End Time</label>
+        <input type="time" id="class-end" class="text-input">
+      </div>
+    </div>
+    <label class="field-label">Instructor / Room (optional, for classes)</label>
+    <div class="field-row">
+      <input type="text" id="class-instructor" class="text-input" placeholder="Instructor">
+      <input type="text" id="class-room" class="text-input" placeholder="Room">
+    </div>
+    <p class="muted small" id="class-conflict-warning" style="display:none;"></p>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" data-close-modal>Cancel</button>
+      <button class="btn btn-primary" id="save-class-btn">Save Entry</button>
+    </div>
+  </div>
+
+  <!-- Add Subject Modal -->
+  <div class="modal" id="modal-subject">
+    <h3 class="modal-title">New Subject</h3>
+    <label class="field-label">Subject Name</label>
+    <input type="text" id="subject-name" class="text-input">
+    <div class="field-row">
+      <input type="text" id="subject-instructor" class="text-input" placeholder="Instructor">
+      <input type="text" id="subject-room" class="text-input" placeholder="Room">
+    </div>
+    <label class="field-label">Color</label>
+    <input type="color" id="subject-color" class="color-input" value="#7C6FF0">
+    <div class="field-row">
+      <div>
+        <label class="field-label">Credit Hours</label>
+        <input type="number" step="0.5" id="subject-credits" class="text-input" value="3">
+      </div>
+      <div>
+        <label class="field-label">Target Grade (%)</label>
+        <input type="number" id="subject-target-grade" class="text-input" value="90">
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" data-close-modal>Cancel</button>
+      <button class="btn btn-primary" id="save-subject-btn">Save Subject</button>
+    </div>
+  </div>
+
+  <!-- Add Goal Modal -->
+  <div class="modal" id="modal-goal">
+    <h3 class="modal-title">New Goal</h3>
+    <label class="field-label">Goal type</label>
+    <select id="goal-type" class="select-input full-width">
+      <option value="daily">Daily study hours</option>
+      <option value="weekly">Weekly study hours</option>
+      <option value="monthly">Monthly study hours</option>
+      <option value="semester">Semester study hours</option>
+      <option value="attendance">Attendance %</option>
+      <option value="gpa">GPA</option>
+    </select>
+    <label class="field-label">Title</label>
+    <input type="text" id="goal-title" class="text-input" placeholder="e.g. Study 3 hours a day">
+    <label class="field-label">Target value</label>
+    <input type="number" step="0.1" id="goal-target" class="text-input" placeholder="e.g. 3">
+    <p class="muted small" id="goal-unit-hint">Hours</p>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" data-close-modal>Cancel</button>
+      <button class="btn btn-primary" id="save-goal-btn">Save Goal</button>
+    </div>
+  </div>
+
+  <!-- Task Steps Modal (AI breakdown) -->
+  <div class="modal" id="modal-steps">
+    <h3 class="modal-title">Step-by-step breakdown</h3>
+    <div id="steps-output" class="list-stack"></div>
+    <div class="modal-actions">
+      <button class="btn btn-primary" data-close-modal>Close</button>
+    </div>
+  </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
